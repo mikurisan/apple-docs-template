@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+<nav class="breadcrumb" aria-label="{{ label('breadcrumb') }}">
+  <a href="{{ root }}index.html">{{ site.brand }}</a><span aria-hidden="true"> / </span><span>{{ position }}</span>
+</nav>
+<section class="chapter source-preview" data-source-path="{{ file }}">
+  <p class="chapter-eyebrow">{{ position }}</p>
+  <h1>{{ title }}</h1>
+  <p class="source-path"><code>{{ file }}</code></p>
+  <p class="small">{{ label('lines', n=count) }} · {{ label('line_hint') }}</p>
+  <nav class="source-backlinks" aria-label="{{ label('backlinks') }}">
+    <span>{{ label('referenced_by') }}</span>
+    {% for page in backlinks %}<a href="{{ root }}{{ page.url }}">{{ page.number }} · {{ page.title }}</a>{% endfor %}
+  </nav>
+  <div class="code-block source-code">
+    <div class="code-head"><span>{{ language }}</span>{{ copy_button('copy_source', 'copy_source_label') }}</div>
+    <pre aria-label="{{ label('source_for', file=file) }}"><code>{{ code | safe }}</code></pre>
+  </div>
+</section>
+{% endblock %}

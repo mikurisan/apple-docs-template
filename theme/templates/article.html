@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="chapter" id="{{ chapter.slug }}" data-title="{{ chapter.number }} · {{ chapter.title }}">
+  {% include 'hero.html' %}
+  <div class="chapter-content reading-container">
+    <h2 id="{{ chapter.slug }}-overview"><a class="heading-anchor" href="#{{ chapter.slug }}-overview">{{ label('overview') }}</a></h2>
+    {{ chapter.body | safe }}
+  </div>
+</section>
+<nav class="chapter-pagination reading-container" aria-label="{{ label('chapter_navigation') }}">
+  {% if previous %}
+  <a rel="prev" href="{{ root }}{{ previous.url }}"><span>{{ label('previous') }}</span><strong>{{ previous.number }} · {{ previous.title }}</strong></a>
+  {% else %}
+  <a href="{{ root }}index.html"><span>{{ label('back') }}</span><strong>{{ site.home.title }}</strong></a>
+  {% endif %}
+  {% if following %}
+  <a rel="next" href="{{ root }}{{ following.url }}"><span>{{ label('next') }}</span><strong>{{ following.number }} · {{ following.title }}</strong></a>
+  {% else %}
+  <a href="{{ root }}index.html"><span>{{ label('finish') }}</span><strong>{{ label('finish_title', title=site.home.title) }}</strong></a>
+  {% endif %}
+</nav>
+{% endblock %}

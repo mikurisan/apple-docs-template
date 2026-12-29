@@ -1,0 +1,14 @@
+{
+  "name": "docs-pages-template",
+  "private": true,
+  "scripts": {
+    "build": "uv run --locked python -m builder",
+    "preview": "npm run build && uv run --locked python -m http.server 8000 --bind 127.0.0.1 --directory dist",
+    "test": "npm run build && uv run --locked python -m unittest discover -s tests && playwright test",
+    "test:reference": "node tests/compare.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "katex": "0.19.1"
+  }
+}

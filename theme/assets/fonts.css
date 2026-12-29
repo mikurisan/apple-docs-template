@@ -1,0 +1,36 @@
+/* Prefer installed fonts. app.js enables web fonts only when reading online. */
+@font-face {
+  font-family: "SF Pro Display";
+  src: local("SFProDisplay-Regular"), url("https://www.apple.com/wss/fonts/SF-Pro-Display/v3/sf-pro-display_regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "SF Pro Display";
+  src: local("SFProDisplay-Medium"), url("https://www.apple.com/wss/fonts/SF-Pro-Display/v3/sf-pro-display_medium.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "SF Pro Display";
+  src: local("SFProDisplay-Semibold"), url("https://www.apple.com/wss/fonts/SF-Pro-Display/v3/sf-pro-display_semibold.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "SF Pro Display";
+  src: local("SFProDisplay-Bold"), url("https://www.apple.com/wss/fonts/SF-Pro-Display/v3/sf-pro-display_bold.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "SF Mono";
+  src: local("SFMono-Regular"), url("https://www.apple.com/wss/fonts/SF-Mono/v1/sf-mono_regular.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}

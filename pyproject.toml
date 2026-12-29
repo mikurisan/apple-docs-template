@@ -1,0 +1,10 @@
+[project]
+name = "docs-pages-template"
+version = "1.0.0"
+requires-python = ">=3.11"
+dependencies = [
+    "jinja2>=3.1.6,<4",
+    "markdown-it-py>=4.3,<5",
+    "mdit-py-plugins>=0.5,<1",
+    "pygments>=2.21,<3",
+]

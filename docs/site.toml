@@ -1,0 +1,25 @@
+lang = "en"
+brand = "Docs Pages"
+title = "Writing Technical Docs"
+description = "Build a searchable Markdown handbook for GitHub Pages and offline reading."
+footer = ["Docs Pages · Writing Technical Docs", "Markdown · GitHub Pages"]
+web_fonts = true
+
+[home]
+title = "Table of contents"
+hero = { theme = "course" }
+eyebrow = "Template guide"
+meta = ["Markdown", "Offline reading"]
+action = "Get started"
+hint = "New to the template? Preview the sample site before replacing the chapters."
+heading = "Table of contents"
+intro = "Follow the chapters in order to build your first site, or jump to a topic below."
+
+# The order sets chapter numbers and navigation. File names determine the URLs.
+[groups]
+"Getting started" = ["start"]
+"Organizing your site" = ["structure", "offline"]
+"Writing chapters" = ["markdown", "code", "math", "figures"]
+"Design" = ["headers", "layout"]
+"Publishing" = ["deploy", "checks"]
+"Reference" = ["reference"]

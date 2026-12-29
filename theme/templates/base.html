@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="{{ site.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{ chapter.summary if chapter else site.description }}">
+  <meta name="color-scheme" content="light">
+  <title>{{ title }} · {{ site.title }}</title>
+  <link rel="stylesheet" href="{{ root }}assets/katex/katex.min.css">
+  {% if site.web_fonts %}<link rel="stylesheet" href="{{ root }}assets/fonts.css" media="not all" id="web-fonts">{% endif %}
+  <link rel="stylesheet" href="{{ root }}assets/heroes.css">
+  <link rel="stylesheet" href="{{ root }}assets/style.css">
+  {% if chapter %}<link rel="stylesheet" href="{{ root }}assets/figures.css">{% endif %}
+  <script defer src="{{ root }}assets/search-index.js"></script>
+  <script defer src="{{ root }}assets/app.js"></script>
+</head>
+<body data-chapter="{{ chapter.slug if chapter else '' }}" data-root="{{ root }}">
+<a class="skip-link" href="#main">{{ label('skip_link') }}</a>
+<header class="topbar">
+  <div class="nav-content">
+    <div class="documentation-title">
+      <button type="button" id="menu-toggle" aria-label="{{ label('toggle_sidebar') }}" aria-controls="sidebar" aria-expanded="false">{% include 'navigator.svg' %}</button>
+      <a href="{{ root }}index.html">{{ label('docs') }}</a>
+    </div>
+    <div class="documentation-actions">
+      {% if chapter %}
+      <a class="reading-position" id="reading-position" href="#chapter-outline" title="{{ label('show_section') }}">{{ chapter.number }} · {{ chapter.title }}</a>
+      {% else %}
+      <span class="reading-position" id="reading-position">{{ position }}</span>
+      {% endif %}
+      {% set print = label('print_' ~ kind) %}
+      <button type="button" id="print-button" aria-label="{{ print }}">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7V2.5h10V7M5 14H3V7h14v7h-2M5 11.5h10v6H5zM14 9h1"/></svg>
+        <span>{{ print }}</span>
+      </button>
+    </div>
+  </div>
+</header>
+<aside class="sidebar" id="sidebar" aria-label="{{ label('sidebar') }}">
+  <a class="course-home" href="{{ root }}index.html">{{ site.title }}</a>
+  <div class="search-field">
+    <label class="search-label sr-only" for="search">{{ label('search_label') }}</label>
+    <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4 4"/></svg>
+    <input type="search" id="search" placeholder="{{ label('search_placeholder') }}" autocomplete="off" aria-keyshortcuts="Meta+k Control+k">
+    <kbd aria-hidden="true">⌘ K</kbd>
+  </div>
+  <div class="search-results" id="search-results" aria-live="polite" data-empty="{{ label('no_results') }}"></div>
+  <nav class="toc" aria-label="{{ label('chapters_nav') }}">
+    {% for group, pages in groups.items() %}
+    <div class="nav-group">
+      <p class="nav-group-title">{{ group }}</p>
+      {% for page in pages %}
+      <a href="{{ root }}{{ page.url }}" data-chapter-link="{{ page.slug }}"{% if page is sameas chapter %} aria-current="page"{% endif %}>
+        <span class="nav-number">{{ page.number }}</span><span>{{ page.title }}</span>
+      </a>
+      {% if page is sameas chapter %}
+      <nav class="chapter-outline" id="chapter-outline" aria-label="{{ label('on_this_page') }}">
+        <p>{{ label('on_this_page') }}</p>
+        <a href="#{{ chapter.slug }}-overview">{{ label('overview') }}</a>
+        {% for section in chapter.sections %}<a href="#{{ section.id }}">{{ section.title }}</a>{% endfor %}
+      </nav>
+      {% endif %}
+      {% endfor %}
+    </div>
+    {% endfor %}
+  </nav>
+</aside>
+<button type="button" class="sidebar-backdrop" aria-label="{{ label('close_sidebar') }}" hidden></button>
+<div class="page">
+  <main id="main">
+    {% block content %}{% endblock %}
+    <footer>
+      <span>{{ site.footer | join('<br>' | safe) }}</span>
+      <a href="{{ root }}index.html" class="back-top">{{ label('home_link', title=site.home.title) }}</a>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

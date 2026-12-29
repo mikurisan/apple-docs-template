@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="landing">
+  {% include 'hero.html' %}
+  <div class="course-content reading-container">
+    <h2>{{ site.home.heading }}</h2>
+    <p>{{ site.home.intro }}</p>
+    {% for group, pages in groups.items() %}
+    <section class="course-group">
+      <h2>{{ group }}</h2>
+      <div class="chapter-grid">
+        {% for page in pages %}
+        <a class="chapter-card" data-chapter-card="{{ page.slug }}" href="{{ page.url }}">
+          <span class="card-number">{{ page.number }}</span>
+          <h3>{{ page.title }}</h3>
+          <p>{{ page.summary }}</p>
+        </a>
+        {% endfor %}
+      </div>
+    </section>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

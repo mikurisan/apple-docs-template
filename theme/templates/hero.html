@@ -1,0 +1,37 @@
+{# URL tokens in custom properties resolve relative to assets/heroes.css. #}
+<header class="document-hero" data-hero-theme="{{ hero.theme }}"
+        style="--hero-from:{{ hero.start }};--hero-to:{{ hero.end }};--hero-ink:{{ hero.ink }}{% if hero.image %};--hero-image:url('../media/{{ hero.image }}'){% endif %}">
+  {% if hero.theme != 'plain' and not hero.image %}
+    {% include 'heroes/pattern.svg' %}
+  {% endif %}
+  <div class="reading-container">
+    <nav class="breadcrumb" aria-label="{{ label('breadcrumb') }}">
+      {% if chapter %}
+      <a href="{{ root }}index.html">{{ site.brand }}</a><span aria-hidden="true"> / </span><span>{{ chapter.title }}</span>
+      {% else %}
+      <span>{{ site.brand }}</span>
+      {% endif %}
+    </nav>
+    {% if chapter %}
+    <p class="chapter-eyebrow">{{ chapter.group }}</p>
+    <h1 id="{{ chapter.slug }}-title" data-search-heading="true">{{ chapter.heading }}</h1>
+    <p class="chapter-goal">{{ chapter.summary }}</p>
+    <a class="hero-action" href="#{{ chapter.slug }}-overview">{{ label('start_reading') }}<span aria-hidden="true">↗</span></a>
+    <div class="chapter-meta">
+      <span>{{ label('chapter', number=chapter.number) }}</span>
+      <span>{{ label('sections', n=chapter.sections | length) }}</span>
+      {% if chapter.meta %}<span>{{ chapter.meta }}</span>{% endif %}
+    </div>
+    {% else %}
+    <p class="chapter-eyebrow">{{ site.home.eyebrow }}</p>
+    <h1>{{ site.title }}</h1>
+    <p class="landing-intro">{{ site.description }}</p>
+    <div class="chapter-meta">
+      <span>{{ label('chapters', n=chapters | length) }}</span>
+      {% for item in site.home.meta %}<span>{{ item }}</span>{% endfor %}
+    </div>
+    <a class="start-reading" href="{{ chapters[0].url }}">{{ site.home.action }} →</a>
+    {% if site.home.hint %}<p class="reading-hint">{{ site.home.hint }}</p>{% endif %}
+    {% endif %}
+  </div>
+</header>
