@@ -96,6 +96,14 @@ class BuildTests(unittest.TestCase):
                 self.assertIn(f"--hero-{prop}:{color}", text)
             self.assertEqual(text.count('class="hero-mark"'), int(key != "plain"))
 
+    def test_favicon_is_copied_and_linked(self):
+        self.assertEqual(build(self.docs, self.dist), (2, 1))
+        self.assertTrue((self.dist / "assets/favicon.svg").is_file())
+        home = (self.dist / "index.html").read_text(encoding="utf-8")
+        chapter = (self.dist / "pages/offline.html").read_text(encoding="utf-8")
+        self.assertIn('rel="icon" type="image/svg+xml" href="assets/favicon.svg"', home)
+        self.assertIn('rel="icon" type="image/svg+xml" href="../assets/favicon.svg"', chapter)
+
     def test_anchors_index_and_math(self):
         self.assertEqual(build(self.docs, self.dist), (2, 1))
         page = self.dist / "pages/offline.html"
