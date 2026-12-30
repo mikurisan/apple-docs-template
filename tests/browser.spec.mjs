@@ -31,6 +31,16 @@ test('project URL: every article fits the viewport and has working navigation', 
   expect(errors).toEqual([]);
 });
 
+test('landing-page reading position opens the sidebar', async ({page}) => {
+  await page.setViewportSize({width: 390, height: 844});
+  await page.goto('/example/');
+  await expect(page.locator('#reading-position')).toHaveRole('button');
+  await expect(page.locator('.sidebar')).toBeHidden();
+  await page.locator('#reading-position').click();
+  await expect(page.locator('.sidebar')).toHaveClass(/open/);
+  await expect(page.locator('#reading-position')).toHaveAttribute('aria-expanded', 'true');
+});
+
 test('a custom image replaces the shared pattern; page palettes tint it independently', async ({page}) => {
   const image = page.waitForResponse(response => response.url().endsWith('cover.svg'));
   await page.goto('/example/');

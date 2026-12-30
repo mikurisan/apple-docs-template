@@ -26,7 +26,7 @@
       {% if chapter %}
       <a class="reading-position" id="reading-position" href="#chapter-outline" title="{{ label('show_section') }}">{{ chapter.number }} · {{ chapter.title }}</a>
       {% else %}
-      <span class="reading-position" id="reading-position">{{ position }}</span>
+      <button type="button" class="reading-position" id="reading-position" aria-controls="sidebar" aria-expanded="false">{{ position }}</button>
       {% endif %}
       {% set print = label('print_' ~ kind) %}
       <button type="button" id="print-button" aria-label="{{ print }}">

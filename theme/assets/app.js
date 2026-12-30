@@ -27,6 +27,7 @@
     backdrop.hidden = !compact.matches || !open;
     sidebar.inert = !open;
     menu.setAttribute('aria-expanded', String(open));
+    if (position.matches('button')) position.setAttribute('aria-expanded', String(open));
   }
 
   function closeDrawer() {
@@ -118,6 +119,14 @@
       const target = outline.get(active?.id) ?? $('.chapter-outline a');
       target.scrollIntoView({block: 'nearest', behavior: 'instant'});
       target.focus({preventScroll: true});
+    });
+  } else if (position.matches('button')) {
+    // The landing page and source previews have no current chapter section.
+    // Their reading-position label still opens the sidebar instead of looking
+    // clickable but doing nothing.
+    position.addEventListener('click', () => {
+      clearSearch();
+      setNavigator(true);
     });
   }
 
