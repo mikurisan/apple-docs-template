@@ -52,8 +52,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visibl
 #print-button svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.1; }
 #menu-toggle { position: relative; top: .5px; align-self: center; display: flex; align-items: center; justify-content: center; flex-shrink: 0; width: 29px; height: 29px; margin: 0 -5px; padding: 5px; }
 #menu-toggle svg { display: block; flex-shrink: 0; width: 19px; height: 19px; fill: currentColor; stroke: none; }
-.reading-position { min-width: 0; max-width: 40vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink); }
-.reading-position[href]::after { content: "⌄"; margin-left: 7px; color: var(--muted); }
 
 /* The course tree and the active chapter's sections share one navigator. */
 .sidebar { grid-column: 1; grid-row: 2; align-self: start; position: sticky; top: var(--nav-offset); width: max-content; min-width: 0; max-width: var(--sidebar-max); height: calc(100dvh - var(--nav-offset)); overflow-y: auto; overscroll-behavior: contain; padding: 28px 20px 20px; background: #fafafa; border-right: 1px solid var(--line); z-index: 30; font-size: 14px; line-height: 20px; letter-spacing: -.224px; scrollbar-width: thin; scrollbar-color: #c7c7cc transparent; }
@@ -77,7 +75,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visibl
 .chapter-outline p { font-size: 12px; color: var(--muted); margin: 0 0 4px; padding: 4px 8px; }
 .chapter-outline a { display: block; color: var(--muted); font-size: 13px; line-height: 19px; padding: 6px 8px; border-radius: 4px; overflow-wrap: anywhere; }
 .chapter-outline a:hover { color: var(--link); text-decoration: none; }
-.chapter-outline a[aria-current=location], .chapter-outline a.is-revealed { color: var(--link); background: #e8f1fc; }
+.chapter-outline a[aria-current=location] { color: var(--link); background: #e8f1fc; }
 .search-results { margin-top: 12px; }
 .search-results a { display: block; padding: 10px; border-radius: 5px; overflow-wrap: anywhere; }
 .search-results a:hover { background: var(--soft); text-decoration: none; }
@@ -236,7 +234,6 @@ main > .breadcrumb { padding-top: 40px; }
   .sidebar-backdrop:not([hidden]) { display: block; position: fixed; inset: var(--nav-offset) 0 0; background: #0003; border: 0; padding: 0; z-index: 20; }
   body:has(.sidebar.open) { overflow: hidden; }
   .documentation-actions { gap: 16px; }
-  .reading-position { max-width: 35vw; }
   .search-field kbd { display: none; }
 }
 @media (max-width: 767px) {
@@ -246,7 +243,6 @@ main > .breadcrumb { padding-top: 40px; }
 }
 @media (max-width: 600px) {
   .documentation-actions { gap: 8px; }
-  .reading-position { max-width: 30vw; font-size: 12px; }
   #print-button { width: 28px; height: 32px; }
   #print-button span { display: none; }
   #print-button svg { width: 20px; height: 20px; }
@@ -277,9 +273,6 @@ main > .breadcrumb { padding-top: 40px; }
 }
 @media (prefers-reduced-transparency: reduce) {
   .topbar, .topbar.is-scrolled { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; }
-}
-@media (scripting: none) {
-  #menu-toggle, #print-button, .search-field, .copy-code, .reading-position[href] { display: none; }
 }
 @media print {
   @page { size: A4; margin: 19mm 17mm; }

@@ -10,8 +10,6 @@
   const search = $('#search');
   const results = $('#search-results');
   const topbar = $('.topbar');
-  const position = $('#reading-position');
-  const pageTitle = position.textContent;
 
   // Do not request remote fonts for local or offline copies.
   function enableFonts() {
@@ -27,7 +25,6 @@
     backdrop.hidden = !compact.matches || !open;
     sidebar.inert = !open;
     menu.setAttribute('aria-expanded', String(open));
-    if (position.matches('button')) position.setAttribute('aria-expanded', String(open));
   }
 
   function closeDrawer() {
@@ -111,28 +108,6 @@
   const sections = all('.chapter-content h2[id]');
   const outline = new Map(all('.chapter-outline a').map(link => [link.getAttribute('href').slice(1), link]));
   let active = null;
-  if (position.matches('a')) {
-    position.addEventListener('click', event => {
-      event.preventDefault();
-      clearSearch();
-      setNavigator(true);
-      const target = outline.get(active?.id) ?? $('.chapter-outline a');
-      target.scrollIntoView({block: 'nearest', behavior: 'instant'});
-      target.classList.add('is-revealed');
-      clearTimeout(target._revealTimer);
-      target._revealTimer = setTimeout(() => target.classList.remove('is-revealed'), 1500);
-      target.focus({preventScroll: true});
-    });
-  } else if (position.matches('button')) {
-    // The landing page and source previews have no current chapter section.
-    // Their reading-position label still opens the sidebar instead of looking
-    // clickable but doing nothing.
-    position.addEventListener('click', () => {
-      clearSearch();
-      setNavigator(true);
-    });
-  }
-
   function updatePosition() {
     topbar.classList.toggle('is-scrolled', scrollY > 0);
     if (!sections.length) return;
@@ -150,7 +125,6 @@
     outline.get(active?.id)?.removeAttribute('aria-current');
     active = current;
     outline.get(active?.id)?.setAttribute('aria-current', 'location');
-    position.textContent = active ? active.dataset.title || active.textContent : pageTitle;
   }
 
   let pending = false;

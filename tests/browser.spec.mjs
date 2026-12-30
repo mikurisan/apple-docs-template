@@ -31,16 +31,6 @@ test('project URL: every article fits the viewport and has working navigation', 
   expect(errors).toEqual([]);
 });
 
-test('landing-page reading position opens the sidebar', async ({page}) => {
-  await page.setViewportSize({width: 390, height: 844});
-  await page.goto('/example/');
-  await expect(page.locator('#reading-position')).toHaveRole('button');
-  await expect(page.locator('.sidebar')).toBeHidden();
-  await page.locator('#reading-position').click();
-  await expect(page.locator('.sidebar')).toHaveClass(/open/);
-  await expect(page.locator('#reading-position')).toHaveAttribute('aria-expanded', 'true');
-});
-
 test('a custom image replaces the shared pattern; page palettes tint it independently', async ({page}) => {
   const image = page.waitForResponse(response => response.url().endsWith('cover.svg'));
   await page.goto('/example/');
@@ -101,13 +91,11 @@ test('sticky navigation, typography, section tracking, keyboard search and print
   await expect(page.locator('.topbar')).toHaveCSS('height', '52px');
   await expect(page.locator('.code-block')).toHaveCSS('border-radius', '15px');
   await page.locator('.hero-action').click();
-  await expect(page.locator('#reading-position')).toHaveText('Overview');
   await expect(page.locator('.topbar')).toHaveClass(/is-scrolled/);
   await page.locator('#menu-toggle').click();
   await expect(page.locator('.sidebar')).toBeHidden();
-  await page.locator('#reading-position').click();
-  await expect(page.locator('.chapter-outline a').first()).toBeFocused();
-  await expect(page.locator('.chapter-outline a').first()).toHaveClass(/is-revealed/);
+  await page.locator('#menu-toggle').click();
+  await expect(page.locator('.sidebar')).toBeVisible();
   await page.keyboard.press('Control+k');
   await expect(page.locator('#search')).toBeFocused();
   await page.locator('#search').fill('destination');
