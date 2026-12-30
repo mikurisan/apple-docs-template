@@ -107,6 +107,7 @@ test('sticky navigation, typography, section tracking, keyboard search and print
   await expect(page.locator('.sidebar')).toBeHidden();
   await page.locator('#reading-position').click();
   await expect(page.locator('.chapter-outline a').first()).toBeFocused();
+  await expect(page.locator('.chapter-outline a').first()).toHaveClass(/is-revealed/);
   await page.keyboard.press('Control+k');
   await expect(page.locator('#search')).toBeFocused();
   await page.locator('#search').fill('destination');

@@ -118,6 +118,9 @@
       setNavigator(true);
       const target = outline.get(active?.id) ?? $('.chapter-outline a');
       target.scrollIntoView({block: 'nearest', behavior: 'instant'});
+      target.classList.add('is-revealed');
+      clearTimeout(target._revealTimer);
+      target._revealTimer = setTimeout(() => target.classList.remove('is-revealed'), 1500);
       target.focus({preventScroll: true});
     });
   } else if (position.matches('button')) {

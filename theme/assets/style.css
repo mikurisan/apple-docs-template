@@ -77,7 +77,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visibl
 .chapter-outline p { font-size: 12px; color: var(--muted); margin: 0 0 4px; padding: 4px 8px; }
 .chapter-outline a { display: block; color: var(--muted); font-size: 13px; line-height: 19px; padding: 6px 8px; border-radius: 4px; overflow-wrap: anywhere; }
 .chapter-outline a:hover { color: var(--link); text-decoration: none; }
-.chapter-outline a[aria-current=location] { color: var(--link); background: #e8f1fc; }
+.chapter-outline a[aria-current=location], .chapter-outline a.is-revealed { color: var(--link); background: #e8f1fc; }
 .search-results { margin-top: 12px; }
 .search-results a { display: block; padding: 10px; border-radius: 5px; overflow-wrap: anywhere; }
 .search-results a:hover { background: var(--soft); text-decoration: none; }
